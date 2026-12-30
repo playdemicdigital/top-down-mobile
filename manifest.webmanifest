@@ -1,0 +1,17 @@
+{
+  "name": "Cinder Gulch",
+  "short_name": "Cinder Gulch",
+  "description": "A top-down frontier shooter in six missions: clear the Jackal gang out of the Gulch, find the lost medallions, and outfit your warden.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#15100d",
+  "theme_color": "#15100d",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

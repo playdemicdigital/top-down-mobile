@@ -1,0 +1,42 @@
+{
+ "title": {
+  "request": "01a2c632-959c-7662-8b5d-936d8307bda9",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c632-959c-7662-8b5d-936d8307bda9/075eb097-82fb-430f-beb2-f14df70d0c85.png"
+ },
+ "title-wide": {
+  "request": "01a2c633-97c3-75ed-b27b-3581289c46ff",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c633-97c3-75ed-b27b-3581289c46ff/5d2613a6-ba6f-4a2b-a58f-ed8322243ff7.png"
+ },
+ "dry-run": {
+  "request": "01a2c633-99a9-739f-8d02-70546c51942b",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c633-99a9-739f-8d02-70546c51942b/09cd7549-11bc-4eaa-9c6e-6508100694f8.png"
+ },
+ "payroll": {
+  "request": "01a2c633-9ab1-788f-8aca-94ab5733229c",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c633-9ab1-788f-8aca-94ab5733229c/fffb0ba3-c48b-4aa5-aabf-7fac73733a45.png"
+ },
+ "lights-out": {
+  "request": "01a2c633-9bc0-7e6e-85a8-052fbbc01bd6",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c633-9bc0-7e6e-85a8-052fbbc01bd6/1dd3e0dd-9ac6-49e7-bc2e-b23f4c2c71b9.png"
+ },
+ "canary": {
+  "request": "01a2c633-9cbb-747a-8382-43067635a237",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c633-9cbb-747a-8382-43067635a237/cdf19ce2-e81b-4895-9a1f-de2a7fc50343.png"
+ },
+ "last-train": {
+  "request": "01a2c633-9dbc-7a62-9b95-60fa84bbfbee",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c633-9dbc-7a62-9b95-60fa84bbfbee/4aa8ca66-3bda-4617-903e-48c2829afbab.png"
+ },
+ "foundry": {
+  "request": "01a2c633-9ec5-724a-94e9-d94857de205c",
+  "model": "bytedance/seedream/v5.0/pro/text-to-image",
+  "url": "https://d3u0tzju9qaucj.cloudfront.net/3547420d-8e94-4d67-94ac-00491924c34e/01a2c633-9ec5-724a-94e9-d94857de205c/b836c1c7-df66-4f4e-8c2e-15533c314443.png"
+ }
+}

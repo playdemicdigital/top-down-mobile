@@ -1,0 +1,145 @@
+{
+ "warden": {
+  "model": "88fede09-ff5a-45bf-8fcd-891dd8a9d01b",
+  "precheck": "984f4175-6b12-4c56-830f-ebe0bb22f50f",
+  "rig": "f9582525-0df0-43ea-8523-7caec0483bf7",
+  "anims": {
+   "idle": "e54199c5-6878-419e-ac08-6119964a87bc",
+   "run": "7cb867d3-45ac-4533-b9c6-bd84c37723cd",
+   "shoot": "82bff6cb-c159-4695-93dc-c3d06ddf588a"
+  }
+ },
+ "jackal": {
+  "model": "bd647ef8-fdcb-48dc-9a5b-69637dee935c",
+  "precheck": "2416569c-c4e2-467c-9a50-3be3e84c90f7",
+  "rig": "dc3b0f9a-e3ee-4efc-91cc-e6fd448cbf53",
+  "anims": {
+   "idle": "f2198347-120e-43ec-88e6-88573888ec61",
+   "run": "600ca7a1-058c-46a0-bb2e-ac75c6e44cfc",
+   "shoot": "da4c6062-9345-4611-9880-cd737de9b0fb",
+   "walk": "10b00586-5a93-450b-9884-e14b5accabda"
+  }
+ },
+ "bruiser": {
+  "model": "bfdc8309-c249-48d7-a4fd-60fa735e8b1a",
+  "precheck": "39f97813-e405-4e7f-92ef-92e432dda7cd",
+  "rig": "173a1b86-4daa-48c8-aff7-a87b5d068cba",
+  "anims": {
+   "idle": "72e0f3af-f923-44ac-bd4c-c02155dde9b9",
+   "run": "b671c4f7-62d0-4828-85be-3cf806c3a2e7",
+   "shoot": "09aa67f6-d967-496c-a964-26b7e32f53a8",
+   "walk": "b02052ba-db8d-439f-952f-8ffd0c5cb12e"
+  }
+ },
+ "sharpshooter": {
+  "model": "c4731ae0-a5cc-40bc-b90e-b86dfdb94c37",
+  "precheck": "7d9b1321-4526-4f08-b9a8-5a543102a32d",
+  "rig": "82825533-a0d8-43f7-8f02-b00b2072e4bd",
+  "anims": {
+   "idle": "00d24ffa-b3a4-4106-b424-f56174bea99d",
+   "run": "b23a48d2-2dfc-4c6d-9ff3-8a15fa5a7302",
+   "shoot": "a717d5c7-6912-4bda-b155-a2954d6d18d3",
+   "walk": "dc818021-f08f-4de2-8c1b-2d35c950ca58"
+  }
+ },
+ "foreman": {
+  "model": "8dd49282-b0a1-4a34-b256-31bcb3663523",
+  "precheck": "387228d2-f28a-4ccb-a0c7-17896dc82bcb",
+  "rig": "4bb6a111-0a11-4e35-b469-36425b759a79",
+  "anims": {
+   "idle": "cec8026f-266b-40cf-9eaa-f0dc4965a3d4",
+   "run": "c137bbdf-c270-439d-a8ba-5879a3a68d55",
+   "shoot": "937f3a49-5b45-4f9d-95b0-a36b74028f7e",
+   "walk": "1032c90b-b158-48c3-b64c-34f1e41ce987"
+  }
+ },
+ "miner": {
+  "model": "a8b94b8d-d86b-41d4-a407-41a44e9766e7",
+  "precheck": "0cbf0fcb-123f-4b2c-b3cc-c43b6c90a978",
+  "rig": "3f8718d9-ee89-464a-a532-6812ef71cc4a",
+  "anims": {
+   "idle": "ab1d165e-96a1-465c-af03-3a9891c1c83d",
+   "run": "ad554b45-abb6-474d-804d-5cdf4d9590ed"
+  }
+ },
+ "crate": {
+  "model": "fc191ac7-3759-4231-ab4f-70ecf2451856"
+ },
+ "barrel": {
+  "model": "78d39b0f-8182-4e3e-bab5-4239fc1c85f4"
+ },
+ "keg": {
+  "model": "7662f064-0e8c-492e-802a-b1c44c96cd07"
+ },
+ "truck": {
+  "model": "9d6a77a4-a37b-427c-8013-c601b41d5759"
+ },
+ "cactus": {
+  "model": "48b963de-d9b9-447e-87a7-7bb3d8085043"
+ },
+ "rock": {
+  "model": "c4af8931-bd50-4c16-b17c-5ed34a9b0d29"
+ },
+ "lamp": {
+  "model": "7a4c5f53-5109-4c32-83dd-4275b5356d09"
+ },
+ "sandbags": {
+  "model": "0f58dcc0-d23c-4092-a7e1-c4d4a2ed8a98"
+ },
+ "tent": {
+  "model": "6bcad635-b9bb-4327-962e-4b7c427e1100"
+ },
+ "tower": {
+  "model": "02840d7d-f614-487c-9877-59bc718b27d3"
+ },
+ "shack": {
+  "model": "d3ee83ec-c516-4971-9eda-42177a960e16"
+ },
+ "depot": {
+  "model": "769888ca-95af-4553-9cf8-ae21caf1d9f9",
+  "rejected_model": "8f92c02c-b49a-463b-8d71-1365aad4e3b5"
+ },
+ "minecart": {
+  "model": "54013f68-2052-4d5a-8a27-379cfdabbfac"
+ },
+ "deadtree": {
+  "model": "e2f09f4b-6a7e-4dd6-9831-e5aaf23c20a4"
+ },
+ "cache": {
+  "model": "373e665e-e748-40ee-834b-3dafea60b481"
+ },
+ "strongbox": {
+  "model": "be8e8cae-5c0b-4b53-b92d-0bd8ab43a4fd"
+ },
+ "relic": {
+  "model": "77b5fddc-617c-4423-8baa-1a03862471f9"
+ },
+ "medkit": {
+  "model": "a58c4a82-95c8-47f4-9d0c-e42fb33b0d04"
+ },
+ "ammo": {
+  "model": "85199c01-9716-470d-92b4-114e04e2b47c"
+ },
+ "revolver": {
+  "model": "9377144c-85f1-4632-8b1f-974e6b75ecb6"
+ },
+ "smg": {
+  "model": "35d259d8-048c-4ff6-a780-b41aff8db8bd"
+ },
+ "shotgun": {
+  "model": "0d54143f-48a2-4e40-9759-c57c481b45bf"
+ },
+ "rifle": {
+  "model": "2a249867-ad1f-4793-97bf-143f8ca451ec"
+ },
+ "longrifle": {
+  "model": "32187c32-a9c5-480e-8d46-60905a00c64b"
+ },
+ "launcher": {
+  "model": "4c9121e3-ed43-4242-a3f2-c1af3756d8d9"
+ },
+ "_images": {
+  "icon": "59a05fde-112d-495f-a0bf-ad7600798c71",
+  "title": "12269af2-0e56-43b7-bb12-fab6de7d7c35"
+ }
+}

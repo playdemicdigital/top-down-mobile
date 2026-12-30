@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cinder Gulch</title>
+<meta name="claude:search" content="Cinder Gulch is a 3D top-down twin-stick shooter for phones, set in a dusty frontier canyon. You play a railway warden through six missions against the Jackal gang: clear a depot, recover strongboxes, burn fuel caches, free miners, hold a station and fight a boss. Earn scrip and stars, find hidden brass medallions, and buy weapons and upgrades at the outfitter. Stylized low-poly art with warm lantern light.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15100d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cinder Gulch">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view" aria-label="Cinder Gulch game view"></canvas>
+<div id="shade" aria-hidden="true"></div>
+<div id="hurt" aria-hidden="true"></div>
+<div id="pops" aria-hidden="true"></div>
+
+<!-- ============================== in-mission display ============================== -->
+<div id="hud" hidden>
+  <div class="hud-tl">
+    <div class="bars">
+      <div class="bar hp"><i id="hp-fill"></i><b id="hp-text">100</b></div>
+      <div class="bar sh" id="sh-bar"><i id="sh-fill"></i></div>
+    </div>
+    <div class="goal"><span id="goal-text">Clear out the Jackals</span> <b id="goal-count"></b></div>
+    <div class="pips" id="relic-pips" aria-label="Medallions found on this map"><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="hud-tr">
+    <button class="icon-btn" id="btn-pause" data-act="pause" aria-label="Pause">
+      <svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+    </button>
+    <canvas id="minimap" width="132" height="132" aria-label="Map"></canvas>
+    <div class="scrip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6l1.8 4.2L18 12l-4.2 1.8L12 18l-1.8-4.2L6 12l4.2-1.8z" class="cut"/></svg><b id="hud-scrip">0</b></div>
+  </div>
+
+  <div class="hud-tc">
+    <div id="timer" hidden></div>
+    <div id="boss" hidden><span id="boss-name">Foreman Krail</span><div class="bar"><i id="boss-fill"></i></div></div>
+    <div id="toasts"></div>
+  </div>
+
+  <div id="arrow" hidden><svg viewBox="0 0 24 24"><path d="M12 2l8 12h-5v8H9v-8H4z"/></svg><b id="arrow-dist"></b></div>
+
+  <div class="stick" id="stick-move"><i></i></div>
+  <div class="stick aim" id="stick-aim"><i></i></div>
+
+  <div class="weapon" id="weapon">
+    <img id="weapon-icon" alt="">
+    <div class="weapon-text"><span id="weapon-name">Trail Revolver</span><b id="weapon-ammo">6 / &infin;</b></div>
+    <div class="reload"><i id="reload-fill"></i></div>
+  </div>
+
+  <div class="actions">
+    <button class="act" data-act="swap" id="act-swap" aria-label="Swap weapon">
+      <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3 1.4-1.4L21 9l-5.6 5.4L14 13l3-3H4zM20 16H7l3 3-1.4 1.4L3 15l5.6-5.4L10 11l-3 3h13z"/></svg><span>Swap</span>
+    </button>
+    <button class="act" data-act="reload" aria-label="Reload">
+      <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10h-2.1A6 6 0 1 1 12 6c1.6 0 3.1.7 4.2 1.8L13 11h7V4l-2.4 2.4A8 8 0 0 0 12 4z"/></svg><span>Reload</span>
+    </button>
+    <button class="act" data-act="medkit" id="act-medkit" aria-label="Use a medkit">
+      <svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span id="medkit-count">1</span>
+    </button>
+    <button class="act" data-act="dynamite" id="act-dynamite" aria-label="Throw dynamite">
+      <svg viewBox="0 0 24 24"><path d="M6.5 9.5l8 8-3.5 3.5-8-8zM15 9l2-2 1.5 1.5-2 2zM17 4h2v3h-2zM20 7h3v2h-3z"/></svg><span id="dynamite-count">2</span>
+    </button>
+    <button class="act big" data-act="dash" id="act-dash" aria-label="Dash">
+      <svg viewBox="0 0 24 24"><path d="M4 5l7 7-7 7V5zm9 0l7 7-7 7V5z"/></svg><span>Dash</span><i class="cool" id="dash-cool"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ============================== menus ============================== -->
+<main id="screens">
+  <section class="screen" id="s-title" hidden>
+    <div class="title-art" id="title-art"></div>
+    <div class="title-body">
+      <p class="eyebrow">Copperline Railway &middot; Warden Service</p>
+      <h1>Cinder <br>Gulch</h1>
+      <p class="lede">Six jobs up the Gulch. The Jackals hold every one of them.</p>
+      <div class="title-buttons">
+        <button class="btn primary" id="btn-play">Ride out</button>
+        <button class="btn" id="btn-outfit">Outfitter</button>
+        <button class="btn ghost" id="btn-settings">Settings</button>
+      </div>
+      <button class="daily" id="btn-daily" hidden><span>Daily supply drop</span><b id="daily-amount">120</b></button>
+      <p class="build" id="build"></p>
+    </div>
+  </section>
+
+  <section class="screen panel" id="s-missions" hidden>
+    <header class="top">
+      <button class="back" data-go="title" aria-label="Back">&larr;</button>
+      <h2>Jobs on the line</h2>
+      <div class="purse"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6l1.8 4.2L18 12l-4.2 1.8L12 18l-1.8-4.2L6 12l4.2-1.8z" class="cut"/></svg><b class="scrip-total">0</b></div>
+    </header>
+    <div class="scroll"><ol class="tickets" id="tickets"></ol></div>
+  </section>
+
+  <section class="screen panel" id="s-brief" hidden>
+    <header class="top">
+      <button class="back" data-go="missions" aria-label="Back">&larr;</button>
+      <h2 id="brief-name">Dry Run</h2>
+      <div class="purse"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6l1.8 4.2L18 12l-4.2 1.8L12 18l-1.8-4.2L6 12l4.2-1.8z" class="cut"/></svg><b class="scrip-total">0</b></div>
+    </header>
+    <div class="scroll brief">
+      <div class="brief-pics">
+        <img id="brief-art" alt="" hidden>
+        <canvas id="brief-map" width="360" height="270" aria-label="Survey map of the mission area"></canvas>
+      </div>
+      <div class="brief-text">
+        <p class="eyebrow" id="brief-place">Mile 9 Depot &middot; Noon</p>
+        <p id="brief-body"></p>
+        <ul class="stars-list" id="brief-stars"></ul>
+        <div class="loadout" id="brief-loadout"></div>
+        <div class="row">
+          <button class="btn" id="brief-outfit">Change gear</button>
+          <button class="btn primary" id="brief-go">Deploy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen panel" id="s-outfit" hidden>
+    <header class="top">
+      <button class="back" id="outfit-back" aria-label="Back">&larr;</button>
+      <h2>Outfitter</h2>
+      <div class="purse"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6l1.8 4.2L18 12l-4.2 1.8L12 18l-1.8-4.2L6 12l4.2-1.8z" class="cut"/></svg><b class="scrip-total">0</b></div>
+    </header>
+    <nav class="tabs" id="outfit-tabs">
+      <button data-tab="weapons" class="on">Weapons</button>
+      <button data-tab="gear">Gear</button>
+      <button data-tab="relics">Medallions</button>
+    </nav>
+    <div class="scroll" id="outfit-body"></div>
+  </section>
+
+  <section class="screen sheet" id="s-pause" hidden>
+    <div class="card">
+      <h2>Paused</h2>
+      <p class="eyebrow" id="pause-goal"></p>
+      <button class="btn primary" id="pause-resume">Back to it</button>
+      <button class="btn" id="pause-restart">Restart mission</button>
+      <button class="btn" id="pause-settings">Settings</button>
+      <button class="btn ghost" id="pause-quit">Abandon mission</button>
+    </div>
+  </section>
+
+  <section class="screen sheet" id="s-settings" hidden>
+    <div class="card">
+      <h2>Settings</h2>
+      <label class="opt"><span>Sound effects</span><input type="checkbox" id="opt-sfx"></label>
+      <label class="opt"><span>Music</span><input type="checkbox" id="opt-music"></label>
+      <label class="opt"><span>Hints on the first job</span><input type="checkbox" id="opt-hints"></label>
+      <label class="opt"><span>Graphics</span>
+        <select id="opt-quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      </label>
+      <button class="btn primary" id="settings-done">Done</button>
+      <button class="btn ghost" id="settings-reset">Erase progress</button>
+      <div class="confirm" id="reset-confirm" hidden>
+        <p>Erase all scrip, weapons, stars and medallions?</p>
+        <div class="row"><button class="btn" id="reset-no">Keep them</button><button class="btn danger" id="reset-yes">Erase</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen sheet" id="s-result" hidden>
+    <div class="card result">
+      <p class="eyebrow" id="result-place"></p>
+      <h2 id="result-title">Job done</h2>
+      <div class="stars big" id="result-stars"><i></i><i></i><i></i></div>
+      <ul class="stars-list" id="result-list"></ul>
+      <table class="slip" id="result-slip"></table>
+      <div class="row wrap" id="result-buttons"></div>
+    </div>
+  </section>
+</main>
+
+<div id="loading">
+  <div class="loading-box">
+    <h1>Cinder<br>Gulch</h1>
+    <div class="bar"><i id="load-fill"></i></div>
+    <p id="load-text">Loading the Gulch</p>
+  </div>
+</div>
+
+<script>
+// if the 3D library or the game code never arrives, say so instead of loading forever
+setTimeout(function () {
+  if (!window.cinder) { var t = document.getElementById('load-text'); if (t) t.textContent = 'Still loading. If this stays, check your connection and reload.'; }
+}, 15000);
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

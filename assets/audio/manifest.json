@@ -1,0 +1,110 @@
+{
+ "sfx": {
+  "shot_revolver": [
+   "shot_revolver_1.mp3",
+   "shot_revolver_2.mp3"
+  ],
+  "shot_smg": [
+   "shot_smg_1.mp3",
+   "shot_smg_2.mp3"
+  ],
+  "shot_shotgun": [
+   "shot_shotgun_1.mp3",
+   "shot_shotgun_2.mp3"
+  ],
+  "shot_rifle": [
+   "shot_rifle_1.mp3",
+   "shot_rifle_2.mp3"
+  ],
+  "shot_longrifle": [
+   "shot_longrifle.mp3"
+  ],
+  "shot_launcher": [
+   "shot_launcher.mp3"
+  ],
+  "enemy_shot": [
+   "enemy_shot_1.mp3",
+   "enemy_shot_2.mp3"
+  ],
+  "enemy_heavy": [
+   "enemy_heavy.mp3"
+  ],
+  "reload": [
+   "reload.mp3"
+  ],
+  "empty": [
+   "empty.mp3"
+  ],
+  "hit": [
+   "hit_1.mp3",
+   "hit_2.mp3"
+  ],
+  "wall": [
+   "wall_1.mp3",
+   "wall_2.mp3"
+  ],
+  "explode": [
+   "explode_1.mp3",
+   "explode_2.mp3"
+  ],
+  "crate": [
+   "crate_1.mp3",
+   "crate_2.mp3"
+  ],
+  "coin": [
+   "coin.mp3"
+  ],
+  "pickup": [
+   "pickup.mp3"
+  ],
+  "relic": [
+   "relic.mp3"
+  ],
+  "heal": [
+   "heal.mp3"
+  ],
+  "dash": [
+   "dash.mp3"
+  ],
+  "hurt": [
+   "hurt_1.mp3",
+   "hurt_2.mp3"
+  ],
+  "die": [
+   "die_1.mp3",
+   "die_2.mp3"
+  ],
+  "alert": [
+   "alert.mp3"
+  ],
+  "fuse": [
+   "fuse.mp3"
+  ],
+  "boss": [
+   "boss.mp3"
+  ],
+  "whistle": [
+   "whistle.mp3"
+  ],
+  "win": [
+   "win.mp3"
+  ],
+  "lose": [
+   "lose.mp3"
+  ],
+  "ui_tap": [
+   "ui_tap.mp3"
+  ],
+  "ui_buy": [
+   "ui_buy.mp3"
+  ],
+  "star": [
+   "star.mp3"
+  ]
+ },
+ "music": {
+  "menu": "music_menu.mp3",
+  "combat": "music_combat.mp3",
+  "boss": "music_boss.mp3"
+ }
+}
